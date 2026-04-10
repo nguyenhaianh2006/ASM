@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Timepieces | Cửa hàng đồng hồ cao cấp</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LUXURY<span>TIME</span></div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-view="home">Trang chủ</a>
+                <div class="nav-link dropdown-trigger">
+                    Sản phẩm <i class="fas fa-chevron-down" style="font-size:0.65rem; margin-left:4px"></i>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="app.filterByBrand('all', event)">Tất cả sản phẩm</a>
+                        <a href="#" onclick="app.filterByBrand('Rolex', event)">Rolex</a>
+                        <a href="#" onclick="app.filterByBrand('Patek Philippe', event)">Patek Philippe</a>
+                        <a href="#" onclick="app.filterByBrand('Audemars Piguet', event)">Audemars Piguet</a>
+                        <a href="#" onclick="app.filterByBrand('Omega', event)">Omega</a>
+                        <a href="#" onclick="app.filterByBrand('Cartier', event)">Cartier</a>
+                        <a href="#" onclick="app.filterByBrand('Hublot', event)">Hublot</a>
+                        <a href="#" onclick="app.filterByBrand('IWC', event)">IWC</a>
+                        <a href="#" onclick="app.filterByBrand('Vacheron Constantin', event)">Vacheron Constantin</a>
+                        <a href="#" onclick="app.filterByBrand('Breguet', event)">Breguet</a>
+                        <a href="#" onclick="app.filterByBrand('Seiko', event)">Seiko</a>
+                        <a href="#" onclick="app.filterByBrand('Tudor', event)">Tudor</a>
+                        <a href="#" onclick="app.filterByBrand('Casio', event)">Casio</a>
+                    </div>
+                </div>
+                <a href="#" class="nav-link" data-view="blog">Blog</a>
+                <a href="#" class="nav-link" data-view="about">Giới thiệu</a>
+                <div class="nav-link contact-trigger">
+                    Liên hệ
+                    <div class="contact-tooltip">
+                        <p><i class="fas fa-map-marker-alt"></i> 108 Hồ Tùng Mậu</p>
+                        <p><i class="fas fa-phone-alt"></i> 0348173615</p>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm đồng hồ...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="icon-btn" id="nav-favorites" data-view="favorites">
+                    <i class="far fa-heart"></i>
+                    <span class="badge hidden" id="fav-badge">0</span>
+                </button>
+                <button class="icon-btn" id="nav-cart" data-view="cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge hidden" id="cart-badge">0</span>
+                </button>
+                <button class="icon-btn user-btn" id="nav-user" data-view="login">
+                    <i class="far fa-user"></i>
+                    <span id="user-display-name"></span>
+                </button>
+                <button class="icon-btn logout-btn hidden" id="nav-logout" title="Đăng xuất">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container for SPA -->
+    <main id="app-content">
+        <!-- Home View -->
+        <section id="view-home" class="view-section active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1>Khám phá Thời Gian Của Bạn</h1>
+                    <p>Bộ sưu tập đồng hồ cao cấp từ các thương hiệu hàng đầu thế giới</p>
+                    <button class="btn btn-primary" onclick="app.switchView('products')">Khám Phá Ngay</button>
+                </div>
+            </header>
+            <div class="featured-products">
+                <h2>Sản Phẩm Nổi Bật</h2>
+                <div class="products-grid" id="featured-grid">
+                    <!-- Products injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Products View -->
+        <section id="view-products" class="view-section hidden">
+            <div class="page-header">
+                <h2>Tất cả Sản phẩm</h2>
+            </div>
+            <div class="products-grid" id="all-products-grid">
+                <!-- Products injected here -->
+            </div>
+        </section>
+
+        <!-- Product Detail View -->
+        <section id="view-detail" class="view-section hidden">
+            <div class="product-detail-container" id="product-detail-content">
+                <!-- Detail injected here -->
+            </div>
+        </section>
+
+        <!-- Cart View -->
+        <section id="view-cart" class="view-section hidden">
+            <div class="page-header">
+                <h2>Giỏ Hàng Của Bạn</h2>
+            </div>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Cart items injected here -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Tổng đơn hàng</h3>
+                    <div class="summary-line">
+                        <span>Tạm tính:</span>
+                        <span id="cart-subtotal">0 ₫</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Tổng cộng:</span>
+                        <span id="cart-total">0 ₫</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="checkout-btn">Thanh Toán</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites View -->
+        <section id="view-favorites" class="view-section hidden">
+            <div class="page-header">
+                <h2>Sản Phẩm Yêu Thích</h2>
+            </div>
+            <div class="products-grid" id="favorites-grid">
+                <!-- Favorites injected here -->
+            </div>
+        </section>
+
+        <!-- Blog View -->
+        <section id="view-blog" class="view-section hidden">
+            <div class="page-header">
+                <h2>Blog Đồng Hồ</h2>
+                <p style="text-align:center; color:var(--text-muted); max-width:600px; margin:0 auto 2rem">Kiến thức, xu hướng và câu chuyện thú vị từ thế giới đồng hồ cao cấp</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-img-container">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600" alt="Blog 1" class="blog-img">
+                        <span class="blog-category">Kiến Thức</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-calendar"></i> 25/03/2026 &nbsp;•&nbsp; <i class="far fa-clock"></i> 5 phút đọc</div>
+                        <h3>Cách Phân Biệt Đồng Hồ Chính Hãng Và Hàng Giả</h3>
+                        <p>Hướng dẫn chi tiết cách nhận biết đồng hồ thật - giả qua các dấu hiệu từ vỏ máy, mặt số, kim giây, cho đến chất lượng in ấn trên mặt đồng hồ...</p>
+                        <a href="#" class="blog-read-more">Đọc thêm <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-img-container">
+                        <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=600" alt="Blog 2" class="blog-img">
+                        <span class="blog-category">Xu Hướng</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-calendar"></i> 20/03/2026 &nbsp;•&nbsp; <i class="far fa-clock"></i> 7 phút đọc</div>
+                        <h3>Top 5 Mẫu Đồng Hồ Được Săn Đón Nhất Năm 2026</h3>
+                        <p>Điểm danh những chiếc đồng hồ đang tạo nên cơn sốt trong giới sưu tầm: từ Patek Philippe Nautilus đến Rolex Daytona "Panda"...</p>
+                        <a href="#" class="blog-read-more">Đọc thêm <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-img-container">
+                        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600" alt="Blog 3" class="blog-img">
+                        <span class="blog-category">Bảo Dưỡng</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-calendar"></i> 15/03/2026 &nbsp;•&nbsp; <i class="far fa-clock"></i> 4 phút đọc</div>
+                        <h3>Hướng Dẫn Bảo Dưỡng Đồng Hồ Cơ Đúng Cách</h3>
+                        <p>Đồng hồ cơ cần được bảo dưỡng định kỳ 3-5 năm/lần. Tìm hiểu cách chăm sóc để chiếc đồng hồ của bạn luôn vận hành hoàn hảo...</p>
+                        <a href="#" class="blog-read-more">Đọc thêm <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-img-container">
+                        <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=600" alt="Blog 4" class="blog-img">
+                        <span class="blog-category">Câu Chuyện</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-calendar"></i> 10/03/2026 &nbsp;•&nbsp; <i class="far fa-clock"></i> 6 phút đọc</div>
+                        <h3>Lịch Sử Huyền Thoại: Omega Speedmaster Và Cuộc Đổ Bộ Mặt Trăng</h3>
+                        <p>Câu chuyện về chiếc đồng hồ duy nhất được NASA chính thức phê duyệt cho các sứ mệnh không gian, đồng hành cùng Apollo 11...</p>
+                        <a href="#" class="blog-read-more">Đọc thêm <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About View -->
+        <section id="view-about" class="view-section hidden">
+            <div class="about-hero">
+                <h1>Câu Chuyện Luxury Time</h1>
+                <p>Nơi thời gian trở thành nghệ thuật</p>
+            </div>
+            <div class="about-content">
+                <div class="about-section">
+                    <div class="about-text">
+                        <h2>Về Chúng Tôi</h2>
+                        <p>Luxury Time ra đời từ niềm đam mê bất tận với nghệ thuật chế tác đồng hồ. Chúng tôi tin rằng mỗi chiếc đồng hồ không chỉ là công cụ xem giờ, mà còn là tuyên ngôn về phong cách, đẳng cấp và cá tính riêng biệt của người đeo.</p>
+                        <p>Với hơn 10 năm kinh nghiệm trong ngành, Luxury Time tự hào là đối tác phân phối chính hãng của hơn 15 thương hiệu đồng hồ hàng đầu thế giới, từ Patek Philippe, Rolex đến Omega, Cartier.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600" alt="About Luxury Time">
+                    </div>
+                </div>
+                <div class="about-values">
+                    <h2 style="text-align:center; color:var(--primary-color); margin-bottom:3rem">Giá Trị Cốt Lõi</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fas fa-gem"></i>
+                            <h3>Chính Hãng 100%</h3>
+                            <p>Cam kết mọi sản phẩm đều là hàng chính hãng, kèm giấy chứng nhận và serial number có thể xác minh trực tiếp từ hãng.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-headset"></i>
+                            <h3>Dịch Vụ Tận Tâm</h3>
+                            <p>Đội ngũ tư vấn chuyên nghiệp, am hiểu sâu sắc về từng thương hiệu, sẵn sàng hỗ trợ bạn tìm chiếc đồng hồ hoàn hảo.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Bảo Hành Uy Tín</h3>
+                            <p>Bảo hành chính hãng từ 2-5 năm, cùng dịch vụ bảo dưỡng định kỳ bởi đội ngũ kỹ thuật viên được đào tạo bài bản.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login / Register View -->
+        <section id="view-login" class="view-section hidden auth-section">
+            <div class="auth-container">
+                <div class="auth-box" id="login-box">
+                    <h2>Đăng Nhập</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>Tên đăng nhập</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mật khẩu</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <p class="error-text" id="login-error"></p>
+                        <button type="submit" class="btn btn-primary btn-block">Đăng Nhập</button>
+                        <p class="auth-switch">Chưa có tài khoản? <a href="#" onclick="app.toggleAuth('register', event)">Đăng ký ngay</a></p>
+                    </form>
+                </div>
+
+                <div class="auth-box hidden" id="register-box">
+                    <h2>Đăng Ký Tài Khoản</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>Họ và Tên</label>
+                            <input type="text" id="reg-fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tên đăng nhập</label>
+                            <input type="text" id="reg-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mật khẩu</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <p class="error-text" id="reg-error"></p>
+                        <button type="submit" class="btn btn-primary btn-block">Đăng Ký</button>
+                        <p class="auth-switch">Đã có tài khoản? <a href="#" onclick="app.toggleAuth('login', event)">Đăng nhập</a></p>
+                    </form>
+                </div>
+            </div>
+            <div class="auth-banner">
+                <div class="auth-slideshow">
+                    <img src="https://i.pinimg.com/736x/61/9c/99/619c9906b7641a21e58f6fd294a3ef46.jpg" class="auth-slide active" alt="Luxury Watch 1">
+                    <img src="https://i.pinimg.com/1200x/66/31/cf/6631cf619e78ed0c536d57ac9a1eee14.jpg" class="auth-slide" alt="Luxury Watch 2">
+                    <img src="https://i.pinimg.com/1200x/5b/f2/c4/5bf2c447e55849878ebacfbc303d2ce6.jpg" class="auth-slide" alt="Luxury Watch 3">
+                    <img src="https://i.pinimg.com/1200x/95/5e/14/955e14ac0b1cfc833c80617cbee81b1a.jpg" class="auth-slide" alt="Luxury Watch 4">
+                </div>
+                <div class="auth-slogan">
+                    <p>Touching the essence, etching time.</p>
+                    <p>Discover our collection of high-end watches – where precision blends with masterful craftsmanship.</p>
+                    <p class="auth-desc">In the hustle and bustle of life, time is a priceless asset. We offer streamlined designs, a perfect blend of elegant aesthetics and superior functionality. A subtle accent on the wrist, accompanying you in confidently rejecting mediocrity and conquering all limits.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">LUXURY <span>TIME</span></div>
+                <p class="brand-desc">Experience the pinnacle of horology with our exclusive collection of world-class timepieces.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/________haianh/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/nguyenhaiianhh06" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@haianhdaya" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>COMPANY</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                    <li><a href="#">Our History</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>SUPPORT</h4>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Warranty & Repair</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Authentication</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>STAY UPDATED</h4>
+                <p>Subscribe to our newsletter to receive the latest updates and exclusive offers.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 Luxury Time. All rights reserved.
+            </div>
+            <div class="footer-legal">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <button class="scroll-top" id="scroll-top-btn" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Chatbot -->
+    <button class="chatbot-fab" id="chatbot-toggle" aria-label="Open chat">
+        <i class="fas fa-comments"></i>
+    </button>
+    <div class="chatbot-box" id="chatbot-box">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <span class="chatbot-name">Luxury Time Assistant</span>
+                    <span class="chatbot-status">● Online</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbot-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages"></div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Nhập câu hỏi..." autocomplete="off">
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
